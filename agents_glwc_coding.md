@@ -2,6 +2,8 @@
 
 This guide contains reusable engineering practices. It does not define repository-specific ownership, file locations, data layouts, analysis selections, or project workflow. For N-sigma project context, consult `project2/07_Nsgm/AGENTS.md` when that project is in scope, and verify its time-sensitive details against current code and data.
 
+For cluster builds, GPU programs, job scripts and transfers, also read [the HPC coding guide](agents_hpc_coding.md).
+
 ## Before Editing
 
 - Read the relevant code, tests, repository instructions, and working-tree state before changing behavior.
@@ -15,6 +17,15 @@ This guide contains reusable engineering practices. It does not define repositor
 - Make the smallest coherent change that solves the problem. Avoid unrelated refactors, abstractions without a clear payoff, and metadata churn.
 - Prefer existing frameworks, libraries, and helper APIs. For domain problems with established engines or standards, use a proven implementation unless the user explicitly requests otherwise.
 - Keep names descriptive and code understandable to the intended maintainer. Add comments only to explain non-obvious reasoning or invariants.
+- Use lowercase `_jk` when a name needs to distinguish jackknife data from raw data. When jackknife data are the default in a block, use the unqualified name and label the other representation where needed.
+- Keep short, single-use expressions at or next to their use. Inline a literal or short pattern when it reads clearly. Keep a descriptive name for shared definitions, user settings, and longer expressions that explain the calculation.
+- Use ordinary control flow and built-in file handling where practical. Give a helper one clear job, and name it for what it guarantees. Keep distinct pipeline stages easy to run on their own. Within a stage, reuse common code and vectorize repeated numerical work when the axes stay clear.
+- For rare, recoverable failures, report the problem and let the user retry or remove incomplete output. When continuing could overwrite data or give a wrong result, stop with a clear error before proceeding. Add recovery logic when it addresses a concrete risk.
+- Put user-adjustable settings near the start of a script or expose them as clearly named options with defaults. Open a script with a short description of its inputs, outputs, and a command to run it. Use brief comments for the main steps.
+- Use datasets for required HDF5 values. Ask the user for explicit approval before using an HDF5 attribute, and explain what benefit the attribute provides.
+- In comparison notebooks, show the exact external commands and paths in Markdown. Keep Python cells focused on loading the results and doing the comparison. Keep historical debugging cells out of the current comparison when they no longer explain the result.
+- When the user chooses a clean cutover, update the active callers and examples to the new names and drop compatibility aliases from that cutover.
+- Import the user's generic utility module as `import util as yu`, matching the established notebooks. Do not shorten this alias to `u`.
 - Use ASCII by default unless the file's existing content or the domain requires other characters.
 - Use patch-based edits for manual changes. Do not use shell redirection or ad hoc scripts as a substitute for deliberate file edits. Formatting tools and clearly mechanical transformations are exceptions.
 - Never use destructive Git or filesystem commands without explicit authorization. Avoid force pushes and interactive Git workflows when a noninteractive alternative is available.

@@ -1,0 +1,12 @@
+{
+  "snapshot_date": "2026-11-04",
+  "snapshots": {
+    "util.py": {
+      "source": "project2/07_Nsgm/util.py",
+      "source_checkout": "local GLWC3 checkout",
+      "source_sha256": "dd003370dfb0ad19f4c002d43804f4b94dc102d36403477cbbfd5938fb322a66",
+      "snapshot_sha256": "dd003370dfb0ad19f4c002d43804f4b94dc102d36403477cbbfd5938fb322a66",
+      "mode": "exact byte copy; no automatic refresh"
+    }
+  }
+}

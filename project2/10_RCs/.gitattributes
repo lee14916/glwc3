@@ -1,0 +1,4 @@
+# Preserve the exact snapshot recorded in codex/data_aux/utility_snapshots.json.
+/util.py -text
+*.sh text eol=lf
+*.sbatch text eol=lf
