@@ -741,7 +741,7 @@ if False:
 
 #!============== fit (basic) ==============#
 if True:
-    def jackfit(fitfunc,y_jk,pars0,mask=None,parsExtra_jk=None,priors=[],getFilterInfoQ=False,Ndof_moreQ=False,**kargs):
+    def jackfit(fitfunc,y_jk,pars0,mask=None,parsExtra_jk=None,priors=[],getFilterInfoQ=False,Ndof_moreQ=False,chi2_at_mean=False,**kargs):
         '''
         return pars_jk,chi2_jk,Ndof,Nwarning \\
         priors=[(ind of par, mean, width)]
@@ -838,6 +838,9 @@ if True:
                     pars_jk,chi2_jk=jackmap(func,range(Njk))
                     chi2_jk=chi2_jk[:,None]
                     
+            if chi2_at_mean:
+                chi2_jk=np.array([[np.sum(fitfunc_wrapper(pars)**2)] for pars in pars_jk])
+
             Nwarning = len(list_warnings)
             for w in list_warnings:
                 warnings.showwarning(message=w.message,category=w.category,filename=w.filename,lineno=w.lineno,file=w.file,line=w.line)
@@ -988,7 +991,8 @@ if True:
         return fits
 
     @decorator_fits
-    def doFits_continuumExtrapolation(ens2dat,lat_a2s_plt=None,fitlabels=['const','linear'],supjackQ=True,Ndof_moreQ=False,corrQ=True):
+    def doFits_continuumExtrapolation(ens2dat,lat_a2s_plt=None,fitlabels=['const','linear'],supjackQ=True,Ndof_moreQ=False,corrQ=True,chi2_at_mean=False):
+        """Use chi2_at_mean to evaluate the model weights against the mean data."""
         enss=list(ens2dat.keys()); enss.sort(key=lambda ens:-ens2a[ens])
         lat_a2s=[ens2a[ens]**2 for ens in enss]
         dat=[ens2dat[ens][:,None] for ens in enss]
@@ -1011,7 +1015,7 @@ if True:
             fitfunc = fitfunc_const if 'const' in fitlabel else fitfunc_linear if 'linear' in fitlabel else 1/0
             
             if supjackQ:
-                pars_jk,chi2_jk,Ndof, pars_jk_extra = doSimpleFit(fitfunc,lat_a2s[Ncut:],t[:,Ncut:], xdata_extra=lat_a2s_plt, jackQ=True, Ndof_moreQ=Ndof_moreQ, corrQ=corrQ)
+                pars_jk,chi2_jk,Ndof, pars_jk_extra = doSimpleFit(fitfunc,lat_a2s[Ncut:],t[:,Ncut:], xdata_extra=lat_a2s_plt, jackQ=True, Ndof_moreQ=Ndof_moreQ, corrQ=corrQ, chi2_at_mean=chi2_at_mean)
                 fits.append([fitlabel,pars_jk_extra,chi2_jk,Ndof])
             else:
                 pars,err,cov,chi2,Ndof, m,e,c = doSimpleFit(fitfunc,lat_a2s[Ncut:],means[Ncut:], sigma=errs[Ncut:], xdata_extra=lat_a2s_plt, jackQ=False, Ndof_moreQ=Ndof_moreQ, corrQ=corrQ)
@@ -1935,7 +1939,7 @@ if True:
                 plt_x=(tf+mid_tfshift+shift*0.1)*xunit; plt_y=mean[tf//2]*yunit; plt_yerr=err[tf//2]*yunit
                 ax_mid.errorbar(plt_x,plt_y,plt_yerr,color=colors[itf_color%16],fmt=fmts16[itf_color%16],mfc=mfc)
     
-    def makePlot_3pt(list_dic,shows=['rainbow','fit_band','fit_const','fit_sum','fit_2st'],Lrow=4,Lcol=6,colHeaders='auto',colors_rainbow=colors16,colors_fit=colors8,fmts_rainbow=fmts16,fmts_fit=fmts8,sharey='row',indicativeErrorBandQ=False,noLegendQ=False,fontsize_colHeaders=None,figAxs=None,fullband=False,oddmidQ=False,**kwargs):
+    def makePlot_3pt(list_dic,shows=['rainbow','fit_band','fit_const','fit_sum','fit_2st'],Lrow=4,Lcol=6,colHeaders='auto',colors_rainbow=colors16,colors_fit=colors8,fmts_rainbow=fmts16,fmts_fit=fmts8,sharey='row',indicativeErrorBandQ=False,noLegendQ=False,fontsize_colHeaders=None,figAxs=None,fullband=False,oddmidQ=False,chi2Q=False,**kwargs):
         '''
         show in ['rainbow','midpoint','fit_#','fit_#_prob'] \\
         base:[tf2ratio,fits_band,fits_const,fits_sum,fits_2st] \\
@@ -2161,6 +2165,12 @@ if True:
                     ax=axs[irow,shows.index(show)]
                     if fit_MA is not None:
                         pars_jk,probs_jk,fits_MA=fit_MA
+                        if chi2Q and len(fits_MA)==1:
+                            (tfmin,tcmin),pars_jk,_,_=fits_MA[0]
+                            fittype,pars_jk_meff2st=dic.get('fit_2st_rainbow_midpoint:[fittype,pars_jk_meff2st]',('const',None))
+                            ratio=symmetrizeRatio(tf2ratio) if symQ else tf2ratio
+                            _,chi2,Ndof,_=doFit_3pt(fittype,ratio,tfmin,tcmin,pars_jk_meff2st=pars_jk_meff2st,pars0=np.mean(pars_jk,axis=0),symmetrizeQ=symQ,fastFlag=True)
+                            ax.text(0.97,0.97,rf'${chi2[0]:.1f}/{Ndof}$',transform=ax.transAxes,ha='right',va='top',fontsize=24)
                         fitlabels=[fit[0] for fit in fits_MA]
                         probs=np.mean(probs_jk,axis=0)
                         tfs=removeDuplicates([fitlabel[0] for fitlabel in fitlabels])

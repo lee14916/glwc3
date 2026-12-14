@@ -8,3 +8,8 @@
 
 **/__pycache__
 .venv/
+**/.ipynb_checkpoints/
+
+# Temporary E112 light-loop preparation scripts
+/project2/05_moments/dataPrepare/cE211.044.112/pre2post_jlsc_temp_light_gen.py
+/project2/05_moments/dataPrepare/cE211.044.112/pre2post_jlsc_temp_light_gen_codex.py

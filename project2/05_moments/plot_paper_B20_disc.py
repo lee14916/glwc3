@@ -55,7 +55,7 @@ def run(task):
     list_dic=[]
     for ens in enss:
         case2tf2ratio={}
-        path=f'/p/project1/ngff/li47/code/scratch/run/05_moments_run5_1DV/doSVD/disc_{ens}_{yu.n2qpp12str(n2qpp1)}.h5'
+        path=f'/p/project1/ngff/li47/code/scratch/run/05_moments_run5_1DV_backup/doSVD/disc_{ens}_{yu.n2qpp12str(n2qpp1)}.h5'
         tfs_conn=set()
         with h5py.File(path) as f:
             for case in f.keys():
@@ -205,13 +205,13 @@ def run(task):
     list_dic=[ele[0] for ele in t]
     list_dic_sum=[ele[1] for ele in t]
 
-    fig,axs=yu.makePlot_3pt(list_dic,shows=['rainbow','fit_band','fit_const'],noLegendQ=True,colHeaders=None,fullband='fit_const',sharey=True)
+    fig,axs=yu.makePlot_3pt(list_dic,shows=['rainbow','fit_band','fit_const'],noLegendQ=True,colHeaders=None,chi2Q=True,fullband='fit_const',sharey=True)
     jstr=j[1]
     jstr='u+d' if jstr=='+' else jstr
     for i in range(len(enss)):
         axs[i,0].set_ylabel(rf'${{B}}_{{20}}^{{{jstr}}}(Q_2^2)$')
         axs[i,0].set_ylim(axs[i,0].get_ylim())
-    fig,axs=yu.makePlot_3pt(list_dic_sum,shows=['rainbow','rainbow','fit_sum'],figAxs=(fig,axs),colors_fit=['g'],fmts_fit=['o'],colHeaders=None)
+    fig,axs=yu.makePlot_3pt(list_dic_sum,shows=[None,None,'fit_sum'],figAxs=(fig,axs),colors_fit=['g'],fmts_fit=['o'],colHeaders=None)
     axs[-1,0].set_xticks([-0.3,0,0.3])
     axs[-1,1].set_xlim([0.4,1])
     axs[-1,1].set_xticks([0.5,0.7,0.9])

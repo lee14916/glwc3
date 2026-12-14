@@ -161,8 +161,8 @@ def run(task):
     list_dic=[ele[0] for ele in t]
     list_dic_sum=[ele[1] for ele in t]
 
-    fig,axs=yu.makePlot_3pt(list_dic,shows=['rainbow','midpoint','fit_2st'],sharey=True,noLegendQ=True,colHeaders=None,fullband='fit_2st',oddmidQ=True)
-    fig,axs=yu.makePlot_3pt(list_dic_sum,shows=['rainbow','rainbow','fit_sum'],figAxs=(fig,axs),colors_fit=['g'],fmts_fit=['o'],colHeaders=None)
+    fig,axs=yu.makePlot_3pt(list_dic,shows=['rainbow','midpoint','fit_2st'],sharey=True,noLegendQ=True,colHeaders=None,chi2Q=True,fullband='fit_2st',oddmidQ=True)
+    fig,axs=yu.makePlot_3pt(list_dic_sum,shows=[None,None,'fit_sum'],figAxs=(fig,axs),colors_fit=['g'],fmts_fit=['o'],colHeaders=None)
     
     for i in range(len(enss)):
         if j in ['j-;conn']:
