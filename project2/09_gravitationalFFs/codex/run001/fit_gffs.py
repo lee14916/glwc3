@@ -1,10 +1,10 @@
 """run001: fit bare A20, B20 and C20 directly to plateau matrix elements.
 
-    python3 -u run001_fit_gffs.py --input /p/project1/ngff/li47/code/scratch/run/09_gravitationalFFs/cB211.072.64/run001_gluon_plateau/matrix_elements.h5
+    python3 -u fit_gffs.py --input /p/project1/ngff/li47/code/scratch/run/09_gravitationalFFs/cB211.072.64/run001_gluon_plateau/matrix_elements.h5
 
 The diagonal and off-diagonal sectors are fitted independently. Every retained
 oriented row uses its actual Q2; there is no per-Q2 rank selection or exchange
-average. Unchanged 05_moments utility functions perform the mean and paired
+average. Frozen project-local utility functions perform the mean and paired
 jackknife fits with fixed diagonal weights. This avoids a singular/large dense
 matrix-element covariance while preserving correlations in propagated errors.
 K and Q2 are central values; the input plateau samples already propagate C2 and
@@ -38,7 +38,7 @@ from scipy.optimize import curve_fit, leastsq
 
 
 HERE = Path(__file__).resolve().parent
-UTILITY = HERE.parents[1]/"05_moments/util.py"
+UTILITY = HERE.parents[1]/"util.py"
 OUTPUT = Path("/p/project1/ngff/li47/code/scratch/run/09_gravitationalFFs/cB211.072.64/run001_gluon_plateau")
 MODELS = {"zlinear": 1, "zquadratic": 2}
 SECTORS = ("equal", "unequal")
@@ -76,12 +76,14 @@ def json_ready(value):
 
 def load_utility(path):
     """Load the original helper bodies without notebook setup or filesystem writes."""
+    from post2avgmore import project_utility_path
+    path = project_utility_path(path)
     source = Path(path).read_text()
     wanted = ("jackme", "jackmec", "jackmap", "jackfit", "doSimpleFit")
     found = {n.name: n for n in ast.walk(ast.parse(source))
              if isinstance(n, ast.FunctionDef) and n.name in wanted}
     if set(found) != set(wanted):
-        raise ValueError("Missing required 05_moments fitting/resampling helper")
+        raise ValueError("Missing required project-local fitting/resampling helper")
     module = ast.Module(body=[found[name] for name in wanted], type_ignores=[])
     namespace = dict(np=np, warnings=warnings, cholesky=cholesky,
                      curve_fit=curve_fit, leastsq=leastsq, flag_fast=False)

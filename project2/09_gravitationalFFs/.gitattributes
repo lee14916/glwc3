@@ -1,0 +1,4 @@
+# Preserve the recorded hashes of the frozen Python utility snapshots.
+util.py text eol=lf
+util_moments.py text eol=lf
+util_disconnected.py text eol=lf

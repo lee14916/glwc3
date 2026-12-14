@@ -2,7 +2,7 @@
 
 From this directory, using your usual activated HPC virtual environment:
 
-    cat data_aux/cfgs_run | xargs -I @ -P 10 python3 -u run001_post2avgmore.py -c @ > _ignore/run001.out 2>&1 &
+    cat data_aux/cfgs_run | xargs -I @ -P 10 python3 -u post2avgmore.py -c @ > _ignore/production.out 2>&1 &
 
 Add --verbose to the Python command when testing to see detailed progress.
 
@@ -15,8 +15,8 @@ arrays (time,momentum,projector,insert). The old stout-10 directory is retained.
 Only avgmore is saved by default. The command redirects progress to one output
 file. Numerical-library threads are limited to one per configuration process.
 
-Scientific geometry/projectors are reused from the established 05_moments
-script without executing its CLI.
+Scientific geometry/projectors use the frozen project-local util_disconnected.py
+snapshot without executing its CLI.
 """
 from __future__ import annotations
 
@@ -51,17 +51,26 @@ import numpy as np
 from sympy.combinatorics import Permutation
 
 HERE = Path(__file__).resolve().parent
+PROJECT_ROOT = HERE.parents[1]
 RUN_ID = "run001"
 LEGACY_RUN_LABEL = "run001_gluon_stout_level10"
 RUN_LABEL = "run001_gluon_stout_levels10_20_30"
 STOUT_LEVELS = (10, 20, 30)
 DEFAULT_CFG_LIST = HERE / "data_aux/cfgs_run"
 COHORT_SHA256 = "7b340fef3af0f7d12aa12b8b7fb63e0597bb00f35a6861b259e751f4b1ccdaf7"
-DEFAULT_REFERENCE = HERE.parents[1] / "05_moments/dataPrepare/cB211.072.64/post2avgmore.py"
+DEFAULT_REFERENCE = PROJECT_ROOT / "util_disconnected.py"
 DATA_ROOT = Path("/p/project1/ngff/li47/code/projectData/02_discNJN_1D")
 OUTPUT_ROOT = Path("/p/project1/ngff/li47/code/scratch/run/09_gravitationalFFs")
 INSERTS = ("tt", "tx", "ty", "tz", "xx", "xy", "xz", "yy", "yz", "zz")
 SCHEMA = "gff-disconnected-1dv-v1"
+
+
+def project_utility_path(path):
+    """Scientific helpers must resolve inside this independent GFF project."""
+    path = Path(path).resolve()
+    if not path.is_relative_to(PROJECT_ROOT.resolve()):
+        raise ValueError("External project utility disabled: copy it into 09_gravitationalFFs first; an exception requires explicit user approval")
+    return path
 
 
 def digest(path):
@@ -77,6 +86,12 @@ def calculation_signature(source):
                     return None
             return self.generic_visit(node)
 
+        def visit_Assign(self, node):
+            if (isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name)
+                    and node.value.func.id == "project_utility_path"):
+                return None  # Validating a relocated helper does not change its calculation.
+            return self.generic_visit(node)
+
         def visit_If(self, node):
             test = node.test
             if (isinstance(test, ast.Call) and isinstance(test.func, ast.Attribute)
@@ -89,12 +104,12 @@ def calculation_signature(source):
     for node in ast.parse(source).body:
         if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
             continue
-        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "DEFAULT_CFG_LIST" for t in node.targets):
-            continue  # The ordered cohort content is compared in run_identity.
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in {"DEFAULT_CFG_LIST", "DEFAULT_REFERENCE", "PROJECT_ROOT"} for t in node.targets):
+            continue  # Cohort/reference contents are hashed in run_identity; locations are not calculations.
         if isinstance(node, ast.FunctionDef):
-            if node.name in {"log", "build_parser", "calculation_signature", "completed_output_matches"}:
+            if node.name in {"log", "build_parser", "calculation_signature", "completed_output_matches", "project_utility_path"}:
                 continue
-            if node.name == "_produce":
+            if node.name in {"_produce", "load_reference"}:
                 node = WithoutProgress().visit(node)
         nodes.append(node)
     tree = ast.Module(body=nodes, type_ignores=[])
@@ -149,6 +164,7 @@ def validate_run_selection(args):
 
 def load_reference(path, ensemble="cB211.072.64", tfs=(2, 22), currents=(), stouts=()):
     """Reuse pure legacy helpers, excluding input choices and the decorated CLI."""
+    path = project_utility_path(path)
     source = Path(path).read_text()
     prefix = ast.parse(source.split("# -------------------------", 1)[0])
     nodes = [n for n in prefix.body if not isinstance(n, (ast.Import, ast.ImportFrom))]

@@ -1,0 +1,30 @@
+{
+  "snapshot_date": "2026-11-04",
+  "snapshots": {
+    "util.py": {
+      "source": "/p/project1/ngff/li47/code/glwc3/project2/05_moments/util.py",
+      "source_sha256": "19388f8406447b066c915875a2b70c4193858c2ffc9168745562bd3f693aadd3",
+      "snapshot_sha256": "19388f8406447b066c915875a2b70c4193858c2ffc9168745562bd3f693aadd3",
+      "mode": "exact byte copy"
+    },
+    "util_disconnected.py": {
+      "source": "/p/project1/ngff/li47/code/glwc3/project2/05_moments/dataPrepare/cB211.072.64/post2avgmore.py",
+      "source_sha256": "a49a1418141567f4455fe282f885dfcabeed686b4f4a9248657a2ff4dbb62c3c",
+      "snapshot_sha256": "a49a1418141567f4455fe282f885dfcabeed686b4f4a9248657a2ff4dbb62c3c",
+      "mode": "exact byte copy"
+    },
+    "util_moments.py": {
+      "source": "/p/project1/ngff/li47/code/glwc3/project2/05_moments/util_moments.py",
+      "source_sha256": "77920be3b6eb66159698ece0b71f824a4cb8577f37289df2c09e763defd3acef",
+      "snapshot_sha256": "b0ff43ae04ab859b64bad216e9e8e139a51f427873712be1e5383065d5972e0a",
+      "mode": "unchanged mom2Q2 and complete standalone gamma/ME2FF/symmetry block",
+      "copied_ast_sha256": "09d1bf4e74bf31c4bbb9aef889ddef184d9d174fd0e7bb25ba16c27e19d0be26"
+    },
+    "data_aux/ens2msq2pars_jk.pkl": {
+      "source": "/p/project1/ngff/li47/code/glwc3/project2/05_moments/pkl/analysis_c2pt/reg_ignore/ens2msq2pars_jk.pkl",
+      "source_sha256": "f82ebd18ccb83f550b44899cf849aa6873832e86c0a8958cf24b335af4b53204",
+      "snapshot_sha256": "f82ebd18ccb83f550b44899cf849aa6873832e86c0a8958cf24b335af4b53204",
+      "mode": "exact byte copy"
+    }
+  }
+}

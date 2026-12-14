@@ -1,15 +1,15 @@
 """run001: exact-Q2 and binned SVD points from the saved stout10 plateaus.
 
-    python3 -u run001_svd_plateaus.py
+    python3 -u svd_plateaus.py
 
 Uses the existing run001_gluon_plateau/matrix_elements.h5 and joint-fit curves.
 The ratio and plateau fits are unchanged. Fixed diagonal weights and paired
-jackknife fits follow run001_fit_gffs.py. Q2=0 is isolated in every scheme.
+jackknife fits follow fit_gffs.py. Q2=0 is isolated in every scheme.
 Binned points assume constant form factors within each bin; both existing
 curve models are used to quantify the resulting approximation in a closure
 test. No new form-factor curves are fitted to these extracted points.
 
-    python3 -u run001_svd_plateaus.py --cumulative --cumulative-q2-max .2
+    python3 -u svd_plateaus.py --cumulative --cumulative-q2-max .2
 
 Cumulative mode excludes Q2=0, fixes the smallest retained positive Q2, and
 adds every distinct exact-Q2 group in order. It writes separate cumulative
@@ -42,7 +42,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.cluster.vq import kmeans2
 
-import run001_fit_gffs as base
+import fit_gffs as base
 
 SECTORS = base.SECTORS
 SCHEMES = ("exact", "width025", "width050", "kmeans34")

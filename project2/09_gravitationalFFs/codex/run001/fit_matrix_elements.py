@@ -2,7 +2,7 @@
 
 Using the usual activated HPC virtual environment, in an allocated CPU job:
 
-    python3 -u run001_fit_matrix_elements.py --workers 8 > _ignore/run001_plateau.out 2>&1
+    python3 -u fit_matrix_elements.py --workers 8 > _ignore/plateau.out 2>&1
 
 Baseline uses one correlated constant over tf=8..16, tau=4..tf-4. Forward q=0
 uses tf=8..13. The earlier asymmetric-cut scan is omitted for this simple common
@@ -46,8 +46,8 @@ from scipy.optimize import leastsq
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-core = importlib.import_module("run001_post2avgmore")
-LEGACY = HERE.parents[1]/"05_moments"
+core = importlib.import_module("post2avgmore")
+LEGACY = HERE.parents[1]  # Compatibility alias: frozen helpers live in this GFF project.
 RUN_ID = "run001"
 SCHEMA = "gff-plateau-v1"
 A_FM = 0.07948
@@ -56,7 +56,7 @@ DEFAULT_INPUT = core.OUTPUT_ROOT/"cB211.072.64"/core.LEGACY_RUN_LABEL/"data_avgm
 DEFAULT_OUTPUT = core.OUTPUT_ROOT/"cB211.072.64/run001_gluon_plateau/matrix_elements.h5"
 DEFAULT_C2 = core.DATA_ROOT.parent/"05_moments/cB211.072.64/data_merge/disc_2pt.h5"
 DEFAULT_VEV = DEFAULT_C2.with_name("disc_jvev.h5")
-DEFAULT_MASS = LEGACY/"pkl/analysis_c2pt/reg_ignore/ens2msq2pars_jk.pkl"
+DEFAULT_MASS = LEGACY/"data_aux/ens2msq2pars_jk.pkl"
 PROJS = ("P0", "Px", "Py", "Pz")
 INSERTS = tuple(core.INSERTS)
 DIAGONALS = (0, 4, 7, 9)
@@ -75,6 +75,7 @@ def manifest(path, with_hash=False):
 
 def load_statistics(path):
     names = ("jackknife", "jackme", "jackmec", "jackmap", "jackknife_pseudo", "jackfit", "doFit_const")
+    path = core.project_utility_path(path)
     source = Path(path).read_text()
     functions = {node.name: node for node in ast.walk(ast.parse(source))
                  if isinstance(node, ast.FunctionDef) and node.name in names}
@@ -105,6 +106,7 @@ def load_statistics(path):
 
 def load_kinematics(path, ref):
     """Load the existing standalone gamma/ME2FF block and Q2 helper only."""
+    path = core.project_utility_path(path)
     tree = ast.parse(Path(path).read_text())
     block = next(node for node in tree.body if isinstance(node, ast.If)
                  and any(isinstance(child, ast.FunctionDef) and child.name == "ME2FF" for child in node.body))
