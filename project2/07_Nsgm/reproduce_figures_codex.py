@@ -23,17 +23,18 @@ GROUPS = {
         'GEVP_vw', 'C2pt_laplace_delta_dependence'],
     'cB211.072.64/analysis_3pt_light_codex': [
         'Rstd_RGEVP', 'caseIII_excited_matrix_element', 'Rd_compare_w_v2',
-        'Rstd_RLap', 'energy_scales', 'RLG_RL2G', 'RLap_delta_dependence'],
+        'Rstd_RLap', 'energy_scales', 'RLG_RL2G', 'RLap_delta_dependence',
+        'sigma_piN_windows', 'sigma_piN_joint'],
     'cB211.072.64/analysis_3pt_strange_charm_codex': [
         'sigma_s_W_vs_full', 'sigma_s_Rstd_RGEVP', 'sigma_s_Rstd_RLap',
-        'sigma_c_W_vs_full', 'sigma_c_Rstd_RGEVP'],
+        'sigma_c_W_vs_full', 'sigma_c_Rstd_RGEVP', 'sigma_s_windows', 'sigma_c_windows'],
     'cA211.530.24/analysis_2pt_codex': [],
     'cA211.530.24/analysis_3pt_light_codex': [],
     'cA2.09.48/analysis_2pt_codex': [],
     'cA2.09.48/analysis_3pt_light_codex': [],
     'analysis_3pt_appendix_codex': ['appendix_standard_gevp', 'appendix_gevp_laplace'],
     'analysis_3pt_topologies_codex': ['gevp_midpoint_differences'],
-    'analysis_sigma_literature_codex': ['sigma_piN_methods', 'sigma_piN_literature', 'sigma_s_literature', 'sigma_c_literature'],
+    'analysis_sigma_literature_codex': ['sigma_piN_methods'],
 }
 DIAGRAMS = {
     'diags_2pt': 'diags_2pt_codex.tex',
@@ -103,6 +104,7 @@ def main(paper, diagrams=None):
     sources.update(ROOT / (group + '.ipynb') for group in GROUPS)
     sources.update(ROOT / name for name in ['util.py', 'util_codex.py', 'util_Nsgm.py'])
     sources.add(ROOT / 'sigma_literature_codex.json')
+    sources.add(ROOT / 'cB211.072.64/fit_stability_codex.py')
     sources.update(ROOT / ensemble / 'processData_codex.ipynb'
                    for ensemble in ['cA211.530.24', 'cA2.09.48', 'cB211.072.64'])
     for ensemble in ['cA211.530.24', 'cA2.09.48', 'cB211.072.64']:

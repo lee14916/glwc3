@@ -277,7 +277,7 @@ def validate_sigma_s_selection(literature, root):
         assert np.allclose(yu.jackme(samples[key]), [quoted['value'], quoted['error_stat']], atol=1e-10, rtol=0), key
     selection = yu.load_pkl(base / 'reg_ignore/strange_comparison_selected_codex.pkl')
     assert tuple(selection['standard_window']) == (10, 2)
-    assert tuple(selection['gevp_window']) == (10, 1)
+    assert tuple(selection['gevp_window']) == tuple(selection['standard_window'])
     assert selection['separations'] == list(range(2, 23))
     assert selection['gevp_ratio'] == 'full R_GEVP'
     assert selection['standard_correlated'] and not selection['gevp_correlated']
@@ -326,7 +326,7 @@ def plot_strange_selected_fit_scan(fits, unit, spacing, standard_window, gevp_wi
     specifications = [
         [('strange_shared', 2, 'red', 's', r'$R_{\rm std}$, I', None),
          ('strange_iv', 2, 'purple', 'o', r'$R_{\rm std}$, IV', standard_window)],
-        [('strange_gevp_const', 1, 'darkorange', 'D', r'$R_{\rm GEVP}^{d}$, const.', gevp_window)],
+        [('strange_gevp_const', gevp_window[1], 'darkorange', 'D', r'$R_{\rm GEVP}$, const.', gevp_window)],
     ]
     with mpl.rc_context(paper_style({'text.usetex': False, 'font.family': 'serif'})):
         figure, axes = plt.subplots(1, 2, figsize=(7.1, 2.5))
@@ -747,14 +747,51 @@ def start_ratio_plot(baseline, transformed, cuts, labels, columns=3, *, xunit, y
     return figure, axes
 
 
+def fit_band(axis, x, samples, color, alpha, zorder=.7):
+    mean, error = yu.jackme(samples)
+    axis.fill_between(x, mean - error, mean + error, facecolor=color,
+                      alpha=alpha, linewidth=0, edgecolor="none", zorder=zorder)
+
+
+def case_iv_bands(axis, tfs, fit, nucleon, xunit, yunit, *, second=False,
+                  midpoint=None, midpoint_tfs=None, alpha=.30):
+    """Match the color and horizontal offset used by plot_rainbow at each separation."""
+    (low, cut), pars = fit[:2]
+    def prediction(ts, ti):
+        return yunit * yu.func_ratioSYM_2st_0ra11(
+            ts, ti, *pars.T[:, :, None], *nucleon[:, 1:].T[:, :, None])
+
+    start = len(tfs) if second else 0
+    for i, tf in enumerate(tfs):
+        if tf < low:
+            continue
+        line = axis.containers[start + i].lines[0]
+        ti = np.linspace(cut, tf - cut, 161)
+        x = (ti - tf / 2) * xunit + np.mean(line.get_xdata())
+        fit_band(axis, x, prediction(tf, ti), line.get_color(), alpha)
+    if midpoint is not None:
+        # For odd separations the data use the earlier of the two reflected insertions.
+        if midpoint_tfs is not None:
+            ts = np.array([tf for tf in midpoint_tfs if tf >= low])
+            ti = ts // 2
+        else:
+            ts = np.linspace(low, max(tfs), 201)
+            ti = ts / 2
+        fit_band(midpoint, ts * xunit, prediction(ts, ti), yu.colors8[4], .33)
+
+
 def plot_standard_gevp(ratio_standard, ratio_gevp, fit_cases, nucleon_standard,
-                       nsigma_selected, xunit, yunit, energy_unit, config, output_name):
+                       nsigma_selected, xunit, yunit, energy_unit, config, output_name,
+                       *, selected_iv=None):
     from functools import partial
     scan_plot = partial(plot_scan, xunit=xunit, yunit=yunit, energy_unit=energy_unit)
     STANDARD_CUT = config.get("cut", 2)
     AINV_GEV = energy_unit
     figure, axes = start_ratio_plot(ratio_standard, ratio_gevp, [1, 1],
                                     [r"$R_{\rm std}$", r"$R_{\rm GEVP}^{d}$"], 4, xunit=xunit, yunit=yunit, limits=config["limits"])
+    if selected_iv is not None:
+        case_iv_bands(axes[0, 0], list(ratio_standard), selected_iv, nucleon_standard,
+                      xunit, yunit, midpoint=axes[0, 1], alpha=.42)
     fit_axis, gap_axis = axes[0, 2], axes[0, 3]
     styles = config.get("fit_styles", [
         ("red", "o", "I", -.4, False),
@@ -794,7 +831,7 @@ def plot_standard_gevp(ratio_standard, ratio_gevp, fit_cases, nucleon_standard,
 
 def plot_laplace_summary(ratio_standard, ratio_laplace, ratio_gevp, ratio_laplace_gevp,
                          fit_cases, xunit, yunit, energy_unit, config, output_name,
-                         *, fits_laplace_gevp_iv=None):
+                         *, fits_laplace_gevp_iv=None, band_fits=None):
     from functools import partial
     pair = partial(draw_ratio_pair, xunit=xunit, yunit=yunit, limits=config["limits"])
     scan_plot = partial(plot_scan, xunit=xunit, yunit=yunit, energy_unit=energy_unit)
@@ -806,6 +843,10 @@ def plot_laplace_summary(ratio_standard, ratio_laplace, ratio_gevp, ratio_laplac
                     [r"$R_{\rm std}$", r"$R_{\rm Lap}$"], legend_loc="upper center")
     pair(axes[2], ratio_gevp, ratio_laplace_gevp, [STANDARD_CUT, LAPLACE_CUT],
                     [r"$R_{\rm GEVP}^{d}$", r"$R_{\rm LG}$"], legend_loc="upper center")
+    if band_fits is not None:
+        standard_iv, filtered_iv, nucleon = band_fits
+        case_iv_bands(axes[0], list(ratio_standard), standard_iv, nucleon, xunit, yunit, alpha=.42)
+        case_iv_bands(axes[2], list(ratio_laplace_gevp), filtered_iv, nucleon, xunit, yunit, second=True)
     axes[0].set_xlabel(r"$t_{\rm ins}-t_s/2$ [fm]")
     axes[2].set_xlabel(r"$t_{\rm ins}-t_s/2$ [fm]")
     methods = [

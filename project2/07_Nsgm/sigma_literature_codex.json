@@ -242,9 +242,9 @@
     }
   ],
   "s_fit_provenance": {
-    "verified_on": "2026-10-08",
+    "verified_on": "2026-12-18",
     "input_sample_guard": "55595df16cb14ab5",
-    "systematic_rule": "Full absolute central-value difference between correlated standard IV (10,2) and uncorrelated full-GEVP constant (10,1), with three-point support through 22a. No window model average.",
+    "systematic_rule": "Full absolute central-value difference between correlated standard IV and uncorrelated full-GEVP constant, both at (10,2) with three-point support through 22a. No window model average.",
     "fits": {
       "this_work_s_shared": {
         "cache": "strange_full_tfs2to22_444eee1e98d7bb51_codex_std_I",
@@ -263,12 +263,12 @@
         "sample_sha256": "a625d614534be9a32736f71d5c8a0ae2f821a5b6c196a08bf294d07f6f34c13c"
       },
       "this_work": {
-        "cache": "strange_full_tfs2to22_444eee1e98d7bb51_codex_gevp_const_uncorrelated",
+        "cache": "strange_full_tfs2to22_444eee1e98d7bb51_codex_gevp_const_uncorrelated_cut2",
         "window": [
           10,
-          1
+          2
         ],
-        "sample_sha256": "35039ed4fa95e650b68ec949d1d64f9c7e00a4045a55c7c31fa88d193ad83d87"
+        "sample_sha256": "52dd171d71464eb6e53dd211bd1a958a1d5f2f06ac81d56b875697e0d06da5a5"
       },
       "this_work_s_light_gap": {
         "cache": "strange_full_tfs2to22_444eee1e98d7bb51_codex_std_VI",
@@ -418,7 +418,7 @@
       "label": "This work, B64, selected standard IV",
       "category": "finite_a",
       "source": "Current B64 paired strange fit outputs",
-      "locator": "Standard IV (10,2); absolute central difference to uncorrelated full-GEVP constant (10,1), upper 22a",
+      "locator": "Standard IV and uncorrelated full-GEVP constant at (10,2), upper 22a",
       "bibkey": null,
       "method": "Standard IV with GEVP method systematic",
       "convention": "B64 isoQCD bare strange mass",
@@ -427,8 +427,8 @@
         "s": {
           "value": 42.06123984774921,
           "error_stat": 6.5497764931922235,
-          "error_systematic": 2.327955026985865,
-          "error_total": 6.951183116451629
+          "error_systematic": 2.539547777485657,
+          "error_total": 7.024875445508323
         }
       }
     },
@@ -579,7 +579,7 @@
       "bibkey": null,
       "method": "Direct matrix element, Laplace-filtered GEVP-improved ratio",
       "convention": "B64 light mass converted to the isoQCD point with m_pi=135 MeV",
-      "notes": "The comparison uses t_s^low/a=12, about 1 fm. The main analysis separately selects window (10,4). Same underlying ensemble and strongly correlated with the Rstd entry; neither is a continuum result.",
+      "notes": "The comparison and energy gap use the same Case IV fit at (12,4), with t_s^low about 1 fm. Same underlying ensemble and strongly correlated with the Rstd entry; neither is a continuum result.",
       "values": {
         "piN": {
           "value": 48.95761971876753,
@@ -692,16 +692,16 @@
       "label": "This work",
       "category": "this_work",
       "source": "Current B64 strange analysis",
-      "locator": "Uncorrelated full-GEVP constant (10,1), three-point separations through 22a",
+      "locator": "Uncorrelated full-GEVP constant (10,2), three-point separations through 22a",
       "method": "Full GEVP-improved uncorrelated constant fit, single a=0.07948 fm",
       "convention": "B64 isoQCD bare strange mass",
       "notes": "Selected GEVP alternative, without window model averaging. Shares ensemble with ETMC determinations. See s_fit_provenance.",
       "values": {
         "s": {
-          "value": 44.389194874735075,
-          "error_stat": 3.0130141666927432,
+          "value": 44.60078762523488,
+          "error_stat": 3.0292222722457645,
           "errors": [
-            3.0130141666927432
+            3.0292222722457645
           ]
         }
       }
