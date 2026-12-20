@@ -30,7 +30,7 @@ data="$out"
 trap 'rc=$?; if ((rc)); then printf "Job %s failed, configuration %s, exit %s\n" "$SLURM_JOB_ID" "$configuration" "$rc" >&2; fi' EXIT
 printf 'Starting %s job %s on %s at %s\n' "$mode" "$SLURM_JOB_ID" "$(hostname)" "$(date -Is)"
 
-plegma="$HOME/code/PLEGMA"
+plegma="$HOME/workspace/PLEGMA"
 source "$plegma/scripts/env-b200.sh"
 case "$variant" in
   texture) build="$plegma/build/plegma-hip_compile_Yan-b200" ;;
@@ -126,7 +126,7 @@ if [[ "$mode" == production ]]; then
 fi
 
 # Compare the one-momentum test with the validated native and historical data.
-PYTHONDONTWRITEBYTECODE=1 "$HOME/code/.venv/bin/python" - <<'PY'
+PYTHONDONTWRITEBYTECODE=1 "$HOME/workspace/.venv/bin/python" - <<'PY'
 import h5py
 import importlib.util
 import json
@@ -138,7 +138,7 @@ prop = np.loadtxt("GpropMom_" + tag + ".dat")[:, 5:7]
 valid = bool(np.isfinite(prop).all() and np.linalg.norm(prop) > 0)
 report = {'propagator_finite_nonzero': valid, 'vertices': {}}
 # Last validated native output, before the Yan-style source rewrite.
-baseline = Path('/onyx/qdata/cy22yl1/run/10_RCs/_tests/cC32_0300/job_401586')
+baseline = Path('/onyx/qdata/cy22yl1/project/10_RCs/_tests/cC32_0300/job_401586')
 for prefix, group in [("Vloc", "Local"), ("VoneD", "OneD")]:
     with h5py.File(prefix + "_" + tag + ".h5", "r") as f:
         data = f["/sx00sy00sz00st00/" + group + "/threep"][()]
@@ -162,7 +162,7 @@ old_table = np.loadtxt(reference / ('GpropMom_' + tag + '.dat'))
 np.testing.assert_array_equal(table[:, :5], old_table[:, :5])
 new = (prop[:, 0] + 1j * prop[:, 1]).reshape(4, 4, 3, 3)
 old = (old_table[:, 5] + 1j * old_table[:, 6]).reshape(4, 4, 3, 3)
-spec = importlib.util.spec_from_file_location('converter', Path.home() / 'code/PLEGMA/scripts/convert-native-zfac.py')
+spec = importlib.util.spec_from_file_location('converter', Path.home() / 'workspace/PLEGMA/scripts/convert-native-zfac.py')
 converter = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(converter)
 a, b, _, _ = converter.maps('master')

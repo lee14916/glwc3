@@ -10,15 +10,15 @@
 #SBATCH --mem=64G
 #SBATCH --time=00:30:00
 
-# Submit: bash ~/code/glwc3/project2/10_RCs/codex/submit_jPP.sh
+# Submit: bash ~/workspace/glwc3/project2/10_RCs/codex/submit_jPP.sh
 # jPP: all 24 source times, LL/SL/SS, four flavors, 16 insertions.
 # One zero momentum and one APE/Gaussian step keep this a small control run.
 set -euo pipefail
 umask 002
 [[ -n "${SLURM_JOB_ID:-}" && $# == 1 && "$PWD" -ef "$1" ]] || { echo 'Submit using submit_jPP.sh.' >&2; exit 2; }
 trap 'rc=$?; if ((rc)); then printf "jPP TEST FAILED: job %s exit %s\n" "$SLURM_JOB_ID" "$rc" >&2; fi' EXIT
-plegma="$HOME/code/PLEGMA"
-project="$HOME/code/glwc3/project2/10_RCs/codex"
+plegma="$HOME/workspace/PLEGMA"
+project="$HOME/workspace/glwc3/project2/10_RCs/codex"
 source "$plegma/scripts/env-b200.sh"
 exe="$plegma/build/plegma-hip_compile_Yan-b200/plegma/codes_by_Yan/jPP"
 gauge=/onyx/qdata/gspanoudes/confs_nf4/high_statistical_gauge_fixed_ensembles/cB4.060.12/r2/conf_lgfix.1729
@@ -63,7 +63,7 @@ mpirun -np 1 --map-by slot:PE=16 --bind-to core "$exe" \
 run_rc=$?
 set -e
 printf 'jPP MPI exit: %s\n' "$run_rc"
-PYTHONDONTWRITEBYTECODE=1 "$HOME/code/.venv/bin/python" - <<'PY'
+PYTHONDONTWRITEBYTECODE=1 "$HOME/workspace/.venv/bin/python" - <<'PY'
 import json
 from pathlib import Path
 import h5py

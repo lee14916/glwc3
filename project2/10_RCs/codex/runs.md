@@ -17,7 +17,7 @@ No procedure ID has been assigned yet.
 
 - 2026-11-03: B200 tests use a shared tuning cache and fixed inputs. Each job folder
   contains its stdout/stderr logs, data and numerical checks. Submit with
-  `bash ~/code/glwc3/project2/10_RCs/codex/submit_cC32.sh`.
+  `bash ~/workspace/glwc3/project2/10_RCs/codex/submit_cC32.sh`.
 - 2026-11-03: Prepared the unchanged Yan_jPP as a small cB12 control. Its B200
   build enables the existing scattering-contraction routines and reuses QUDA;
   the test uses one momentum and minimal smearing, with logs beside its outputs.

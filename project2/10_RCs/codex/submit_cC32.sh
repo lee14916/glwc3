@@ -4,7 +4,7 @@
 set -euo pipefail
 umask 002
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
-run_root=/onyx/qdata/cy22yl1/run/10_RCs
+run_root=/onyx/qdata/cy22yl1/project/10_RCs
 case_dir=cC32/musea_050/muval_050
 batch="$script_dir/run_cC32.sbatch"
 mode="${1:-test}"
@@ -15,7 +15,7 @@ case "$mode" in
     notexture) variant=notexture; build+=-notexture ;;
     *) echo 'Use: submit_cC32.sh [test|notexture|production [configuration-list]]' >&2; exit 2 ;;
 esac
-[[ -x "$HOME/code/PLEGMA/build/$build/plegma/codes_by_Yan/Zfac" ]] || { echo "Executable missing in $build" >&2; exit 1; }
+[[ -x "$HOME/workspace/PLEGMA/build/$build/plegma/codes_by_Yan/Zfac" ]] || { echo "Executable missing in $build" >&2; exit 1; }
 
 if [[ "$mode" == production ]]; then
     (( $# <= 2 )) || { echo 'Supply at most one configuration list.' >&2; exit 2; }

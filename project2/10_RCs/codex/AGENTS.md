@@ -4,7 +4,7 @@
 
 - Yan's sources live in `plegma/codes_by_Yan/` in the PLEGMA checkout. The
   corresponding executables live in `plegma/codes_by_Yan/` in the build tree.
-- Build with `make -C ~/code/PLEGMA/build/plegma-hip_compile_Yan-b200 Zfac jPP`.
+- Build with `make -C ~/workspace/PLEGMA/build/plegma-hip_compile_Yan-b200 Zfac jPP`.
   Target names use the source basenames. The `Yan_*` names in older run notes
   refer to builds from before the move.
 - `Zfac_original` builds PLEGMA's original `plegma/Zfac` executable. `Zfac`
@@ -88,7 +88,7 @@
 - User explicitly authorized rewriting Yan_Zfac.cpp in the style of recent
   Yan programs, compiling and setting up its validation run. Reviewed jPP,
   loop, PJP, NpiJNpi, NpiScattering_Wilson, test and NJNpi structural patterns.
-- Authoritative source: /nvme/h/cy22yl1/code/PLEGMA/plegma/plegma/Yan_Zfac.cpp.
+- Authoritative source: /nvme/h/cy22yl1/workspace/PLEGMA/plegma/plegma/Yan_Zfac.cpp.
   Local review copy and validated pre-rewrite snapshot are in
   _ignore/yan_zfac_rewrite_20261105/. Source SHA256 now
   e78a0e26bb4fe1e89cded3bd0ba1ea151565d418896ca08a3ea977a2ba8e2bfb.
@@ -103,13 +103,13 @@
   No PLEGMA or QUDA library source changed; all five relevant library/wrapper
   hashes were checked against the pre-rewrite values before submission.
 - Incremental login-node make -j1 Yan_Zfac PASSED. Build log:
-  /nvme/h/cy22yl1/code/PLEGMA/logs/build-b200-Yan_Zfac-style-20261105.log.
+  /nvme/h/cy22yl1/workspace/PLEGMA/logs/build-b200-Yan_Zfac-style-20261105.log.
   Executable SHA256 82f14de3112a2dcb7008d6932bfb1e5cf105f6c1e9d318fd6384de8dc514865a.
 - Submitted B200 job 401660 using pool-off and default connections, same cC32
   inputs. Maintained test_cC32.sbatch additionally compares ALL local/oneD
   array entries with validated pre-rewrite job 401586, tolerance 1e-7, reporting
   exact equality as well. Historical 12-column propagator check retained.
-  Job folder: /onyx/qdata/cy22yl1/run/10_RCs/_tests/cC32_0300/job_401660.
+  Job folder: /onyx/qdata/cy22yl1/project/10_RCs/_tests/cC32_0300/job_401660.
   COMPLETED exit 0 in 2m44s. Propagator file is byte-identical to job 401586;
   both local and oneD numerical arrays are exactly equal to 401586 (relative
   difference 0). All historical source columns still agree at ~3.0e-9.
@@ -122,7 +122,7 @@
 
 - User requested distinguishing real synchronization from merely adding delay.
   Read-only source audit: QUDA DiracTwistedCloverPC::reconstruct in
-  /nvme/h/cy22yl1/code/PLEGMA/quda/lib/dirac_twisted_clover.cpp:374--375 launches
+  /nvme/h/cy22yl1/workspace/PLEGMA/quda/lib/dirac_twisted_clover.cpp:374--375 launches
   TwistCloverInv using tmp1, then deleteTmp. Dirac::newTmp/deleteTmp (dirac.cpp:
   73--85) allocate when null and delete/reset the owned temporary. DiracParam
   starts tmp1=null; createDirac/setDiracParam do not supply an external tmp1;
@@ -194,7 +194,7 @@
 - Same executable, inputs and other settings as 401567; no rebuild or library
   change. Current test_cC32.sbatch is the pool-only control (including safe
   logging of the unset connection variable), not the earlier two-setting test.
-- Output/logs: `/onyx/qdata/cy22yl1/run/10_RCs/_tests/cC32_0300/job_401586`.
+- Output/logs: `/onyx/qdata/cy22yl1/project/10_RCs/_tests/cC32_0300/job_401586`.
 
 ## Connection plus pool-off test submitted, 2026-11-05
 
@@ -210,7 +210,7 @@
   all scientific inputs, other runtime overrides and comparison checks remain
   unchanged. No rebuild or PLEGMA/QUDA source change. Executable SHA256 remains
   b4b661fa44f12c22848edd9273a2645d20c3ff62c748d62ae31f259f5c8238b4.
-- Output/logs: `/onyx/qdata/cy22yl1/run/10_RCs/_tests/cC32_0300/job_401567`.
+- Output/logs: `/onyx/qdata/cy22yl1/project/10_RCs/_tests/cC32_0300/job_401567`.
   checks.json passes. Additional vertex_historical_comparison.json compares
   all 64 times, all 16 local insertions and every external spin/colour index:
   overall relative 2.235e-8, per-time 9.531e-9--4.696e-8. The matching historical
@@ -225,7 +225,7 @@
   Existing texture/direct-access fixes and the production executable are held
   fixed; the memory pool remains enabled (confirmed in the startup log).
 - Output and both Slurm logs are together in
-  `/onyx/qdata/cy22yl1/run/10_RCs/_tests/cC32_0300/job_401489`.
+  `/onyx/qdata/cy22yl1/project/10_RCs/_tests/cC32_0300/job_401489`.
   Finished in 1m47s on b201, reusing 239 shared tuning entries. Setting
   connections=1 ALONE DOES NOT fix the discrepancy: the propagator table is
   byte-identical to the failing job 398461 (SHA256 471fe5d743db3191625c1e667d179342929b0b54a41f68b10fcfbe19ee0ab9e1).
@@ -434,7 +434,7 @@
   existing PLEGMA/QUDA libraries; production Yan_Zfac.cpp SHA remains b76501e1...
   CMake only relocated this diagnostic target after the complete link list.
 - Submitted B200 job 400853; output:
-  `/onyx/qdata/cy22yl1/run/10_RCs/_tests/streamcopy_cC32_0300/job_400853`.
+  `/onyx/qdata/cy22yl1/project/10_RCs/_tests/streamcopy_cC32_0300/job_400853`.
   Final status COMPLETED, exit 0; checked `checks.json`, results above.
   Runner/checker and source
   are under the same local/remote `_ignore/propagator_ftcheck_20261104` directory.
@@ -456,9 +456,9 @@
   twelve correlator datasets. Existing B12 smoke test checked finite/nonzero
   outputs only; it did not prove accuracy. The follow-up depends on success of
   direct copy-control job 400853. Both jobs now completed; results above.
-  Target built successfully, log `~/code/PLEGMA/logs/build-b200-jpp-streamcheck-20261105.log`.
+  Target built successfully, log `~/workspace/PLEGMA/logs/build-b200-jpp-streamcheck-20261105.log`.
   Submitted job 400898 with afterok:400853; results/logs stay together under
-  `/onyx/qdata/cy22yl1/run/10_RCs/_tests/jPP_streamcopy_cC32_0300/job_400898`.
+  `/onyx/qdata/cy22yl1/project/10_RCs/_tests/jPP_streamcopy_cC32_0300/job_400898`.
   Each mode has run.log and outputs in normal/ or synchronized/; final
   comparison.json reports discrepancies; checked results are summarized above.
 
@@ -474,10 +474,10 @@
   3.009817e-9 and the others about 0.307. Remote notebook uses absolute data paths.
 - Fixed kernel discovery by configuring the remote Python interpreter and
   registering `~/.local/share/jupyter/kernels/cyclone-code/kernel.json`, display
-  name `Python (Cyclone .venv)`, executable `~/code/.venv/bin/python`.
+  name `Python (Cyclone .venv)`, executable `~/workspace/.venv/bin/python`.
   Remote VS Code settings preserve the original in
   `settings.before-cyclone-venv-20261104.json` beside Machine/settings.json.
-- Cyclone `.bashrc` now conditionally sources `~/code/.venv/bin/activate`.
+- Cyclone `.bashrc` now conditionally sources `~/workspace/.venv/bin/activate`.
   Original backup: `~/.bashrc.before-cyclone-venv-20261104`. Unix line endings
   and `bash -n` checked; fresh SSH sessions resolve python/python3 to this venv.
   Alps comparison showed a python3 alias in .bashrc; its activation line was
@@ -514,7 +514,7 @@
 - Submitted ordinary production job 399276 using unchanged `Yan_Zfac`: one
   solver and the normal 12 sources per case. Cases are cC4.050.24/r0 configs
   0001 and 0002, plus cE4.035.24/r0 config 0001, all momentum (1,1,1,1).
-  Output is `/onyx/qdata/cy22yl1/run/10_RCs/_tests/newer_production/job_399276`.
+  Output is `/onyx/qdata/cy22yl1/project/10_RCs/_tests/newer_production/job_399276`.
   Batch/checker are `_ignore/propagator_ftcheck_20261104/test_newer_production.sbatch`
   and `check_newer_production.py`, shared locally and remotely.
 - Job 399276 finished in 3m05s, FAILED exit 1 due to the known post-output
@@ -557,17 +557,17 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
 
 ## Cyclone locations
 
-- GLWC3 checkout: `/nvme/h/cy22yl1/code/glwc3`.
-- PLEGMA checkout: `/nvme/h/cy22yl1/code/PLEGMA/plegma`, branch `hip_compile_Yan`.
+- GLWC3 checkout: `/nvme/h/cy22yl1/workspace/glwc3`.
+- PLEGMA checkout: `/nvme/h/cy22yl1/workspace/PLEGMA/plegma`, branch `hip_compile_Yan`.
 - Yan's source is `plegma/codes_by_Yan/Zfac.cpp` in that checkout.
-- Use `~/code/PLEGMA/build/plegma-hip_compile_Yan-b200/plegma/codes_by_Yan/Zfac`.
-- Project run/output root: `/onyx/qdata/cy22yl1/run/10_RCs`.
-  The existing `~/code/project_qcd` link points to `/onyx/qdata/cy22yl1/run`,
-  so `~/code/project_qcd/10_RCs` names the same output root.
-- Scratch: `/nvme/scratch/cy22yl1`, also reachable through `~/scratch`.
+- Use `~/workspace/PLEGMA/build/plegma-hip_compile_Yan-b200/plegma/codes_by_Yan/Zfac`.
+- Project run/output root: `/onyx/qdata/cy22yl1/project/10_RCs`.
+  The existing `~/workspace/project_qcd` link points to `/onyx/qdata/cy22yl1/project`,
+  so `~/workspace/project_qcd/10_RCs` names the same output root.
+- Scratch: `/nvme/scratch/cy22yl1`, also reachable through `~/workspace/scratch`.
   Current small comparison runs should write directly to project storage.
-- Python environment: `/nvme/h/cy22yl1/code/.venv`.
-- Shared B200 tuning cache: `/nvme/h/cy22yl1/code/PLEGMA/tunecache/b200`.
+- Python environment: `/nvme/h/cy22yl1/workspace/.venv`.
+- Shared B200 tuning cache: `/nvme/h/cy22yl1/workspace/PLEGMA/tunecache/b200`.
   The B200 environment sets `QUDA_RESOURCE_PATH` to this location. Reuse it across
   jobs and ensembles with this compatible build; keep QUDA's version checks enabled.
   Keep fixed inputs in `data_aux/` and use the shared executable directly. Do not
@@ -577,8 +577,8 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
 ## Compilation and execution
 
 - Compile with ordinary make in the existing configured build tree. Load the existing
-  environment once per shell with `source ~/code/PLEGMA/scripts/env-b200.sh`, then use
-  `make -C ~/code/PLEGMA/build/plegma-hip_compile_Yan-b200 -j1 Zfac`.
+  environment once per shell with `source ~/workspace/PLEGMA/scripts/env-b200.sh`, then use
+  `make -C ~/workspace/PLEGMA/build/plegma-hip_compile_Yan-b200 -j1 Zfac`.
   Compilation runs on the login node and submits no Slurm job. The single compiler
   job respects the previously observed shared 8 GiB login memory limit.
 - Keep GPU calculation submission separate from compilation. A production entry
@@ -599,7 +599,7 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
 ## Historical comparison context
 
 - For current launches, see the run layout in [../AGENTS.md](../AGENTS.md).
-  Older jobs used `/onyx/qdata/cy22yl1/run/10_RCs/_tests/cC32_0300/job_JOBID/`
+  Older jobs used `/onyx/qdata/cy22yl1/project/10_RCs/_tests/cC32_0300/job_JOBID/`
   with `stdout.log`, `stderr.log`, raw files and checks. The cross-check notebook
   uses the archived outputs in that layout.
 - Planned first test: cC32 configuration `0300`, integer momentum `(4,4,4,11)`,
@@ -616,8 +616,8 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
 - Historical raw propagator and local-vertex directory:
   `/onyx/qdata/gspanoudes/Local_operators/Renormalization/cC32/vertex_functions/musea_050/muval_050`.
 - Matching log: the same `vertex_functions` directory's `logs/050_050_1.out`.
-- Existing case metadata: `~/code/PLEGMA/validation/native-zfac-cC32/`.
-  Existing raw-file conversion and comparison utilities are in `~/code/PLEGMA/scripts/`.
+- Existing case metadata: `~/workspace/PLEGMA/validation/native-zfac-cC32/`.
+  Existing raw-file conversion and comparison utilities are in `~/workspace/PLEGMA/scripts/`.
   They have not yet been adopted as maintained GLWC3 sources. If adopted, keep one
   maintained implementation and make launchers call it rather than duplicating logic.
 - The user's simplified source removes the C and physical rotations; it retains
@@ -644,16 +644,16 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
   2026-11-03 before it submitted a job. Completed object files remain reusable;
   changed source files will rebuild if the OFF variant is resumed.
 - The user authorized testing the existing `PLEGMA_TEXTURE=OFF` option. Use the
-  separate build `~/code/PLEGMA/build/plegma-hip_compile_Yan-b200-notexture` with
+  separate build `~/workspace/PLEGMA/build/plegma-hip_compile_Yan-b200-notexture` with
   the same QUDA installation and unchanged scientific source. Keep scattering
   disabled in this variant, matching the original RC executable's components.
-- Configure with `bash ~/code/PLEGMA/scripts/configure-b200.sh plegma notexture`,
-  then `make -C ~/code/PLEGMA/build/plegma-hip_compile_Yan-b200-notexture -j1 Yan_Zfac`.
+- Configure with `bash ~/workspace/PLEGMA/scripts/configure-b200.sh plegma notexture`,
+  then `make -C ~/workspace/PLEGMA/build/plegma-hip_compile_Yan-b200-notexture -j1 Yan_Zfac`.
   Serialize this build with the ongoing jPP build using the existing B200 build
   lock; two compiler processes could exceed the login-node memory limit.
-- Submit with `bash ~/code/glwc3/project2/10_RCs/codex/submit_cC32.sh notexture`.
+- Submit with `bash ~/workspace/glwc3/project2/10_RCs/codex/submit_cC32.sh notexture`.
   It uses the same case, one GPU, solver and output layout. Its shared cache is
-  `~/code/PLEGMA/tunecache/b200-notexture`, reused across all jobs of this variant.
+  `~/workspace/PLEGMA/tunecache/b200-notexture`, reused across all jobs of this variant.
   Keep PLEGMA access-method timings separate, although QUDA itself is unchanged.
 - The hardware texture probe still reports the independent binding limit; the
   direct-array executable does not use that interface for the large fields.
@@ -677,14 +677,14 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
   while `activeTuning()` is true, as required by QUDA's tuner.
 - The normal B200 build retains `PLEGMA_TEXTURE=TRUE` for other routines.
   QUDA is unchanged. Its incremental rebuild uses ordinary `make -j1 Yan_Zfac`.
-  Build log: `~/code/PLEGMA/logs/build-b200-local-direct-20261103.log`.
-  Metadata: `~/code/PLEGMA/logs/build-b200-local-direct.json`.
+  Build log: `~/workspace/PLEGMA/logs/build-b200-local-direct-20261103.log`.
+  Metadata: `~/workspace/PLEGMA/logs/build-b200-local-direct.json`.
   The authorized background command submits the existing one-GPU cC32 test only
   after a successful build and source-hash checks. Do not submit a duplicate.
 - Only the two obsolete threep_local/threep_oneD lines were removed from the
   shared B200 tune cache; QUDA entries were retained. The original cache is saved
-  in `~/code/PLEGMA/logs/tunecache-before-local-direct-20261103.tsv`.
-- Review patch and before/after hashes are in `~/code/PLEGMA/logs/` as
+  in `~/workspace/PLEGMA/logs/tunecache-before-local-direct-20261103.tsv`.
+- Review patch and before/after hashes are in `~/workspace/PLEGMA/logs/` as
   `selective-library-fixes.patch` and `source-hashes.json`; local review artifacts
   are under `_ignore/upstream_fixes_20261103/`. No commits or pushes were made.
 - Test job 398461 finished in 5m01s. All 12 solves reached the requested 1e-9
@@ -712,9 +712,9 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
   a PLEGMA rebuild but no edits to scientific source. Its static-library rebuild
   does not alter the existing Yan_Zfac executable unless that target is relinked.
 - Submit after compilation with
-  `bash ~/code/glwc3/project2/10_RCs/codex/submit_jPP.sh`.
+  `bash ~/workspace/glwc3/project2/10_RCs/codex/submit_jPP.sh`.
   Results and logs go together under
-  `/onyx/qdata/cy22yl1/run/10_RCs/_tests/jPP_cB12_1729/job_JOBID`.
+  `/onyx/qdata/cy22yl1/project/10_RCs/_tests/jPP_cB12_1729/job_JOBID`.
   The same B200 tuning cache is shared. Check the completion flag, all correlator
   datasets for finite/nonzero data, their number and shape, and the solver logs.
 - This is a code-path control, not an exact cross-machine reproduction: the
@@ -728,7 +728,7 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
   into PLEGMA's `plegma/` directory as separate EXCLUDE_FROM_ALL targets.
   Original `Yan_Zfac.cpp` is unchanged. No further library patches were applied.
 - Target `Yan_Zfac_FTcheck` submitted job 399177 on one B200 GPU. Output:
-  `/onyx/qdata/cy22yl1/run/10_RCs/_tests/propagator_cC32_0300/job_399177`.
+  `/onyx/qdata/cy22yl1/project/10_RCs/_tests/propagator_cC32_0300/job_399177`.
   It saved native position-space propagator (~4.5 GiB), source column 0 and
   solution column 0 (~0.375 GiB each), and three small momentum-space files.
 - Independent NumPy FT agrees with GPU GEMV to 2.970e-16; source plane wave
@@ -750,8 +750,8 @@ Follow `glwc3/agents_glwc_coding.md`. For manuscript work, also read
 - New target `Yan_Zfac_solvercheck` performs five solves: reused solver on
   columns 0,1; fresh solvers on columns 0,1; reused solver on column 0 again.
   Only small FT vectors are written. Build log:
-  `~/code/PLEGMA/logs/build-b200-solvercheck-20261104.log`;
-  metadata `~/code/PLEGMA/logs/build-b200-solvercheck.json`.
+  `~/workspace/PLEGMA/logs/build-b200-solvercheck-20261104.log`;
+  metadata `~/workspace/PLEGMA/logs/build-b200-solvercheck.json`.
   The background build automatically submits `submit_ftcheck.sh solver` after
   success. Its output root is `<run root>/_tests/solver_cC32_0300/`.
   Check its log/queue before submitting another copy.

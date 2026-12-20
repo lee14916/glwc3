@@ -38,8 +38,8 @@ Use account `qcd` and **B200 only** (`b200`, `sm_100`), including short tests. N
 Example for the existing Cyclone checkout
 
 ```bash
-source ~/code/PLEGMA/scripts/env-b200.sh
-make -C ~/code/PLEGMA/build/plegma-hip_compile_Yan-b200 -j1 GluonLoops
+source ~/workspace/PLEGMA/scripts/env-b200.sh
+make -C ~/workspace/PLEGMA/build/plegma-hip_compile_Yan-b200 -j1 GluonLoops
 ```
 
-Yan's target names match the source basenames. Executables are under `plegma/codes_by_Yan/` in the build tree. Check `~/code/PLEGMA/README.txt` and the current launcher before running.
+Yan's target names match the source basenames. Executables are under `plegma/codes_by_Yan/` in the build tree. Check `~/workspace/PLEGMA/README.txt` and the current launcher before running.

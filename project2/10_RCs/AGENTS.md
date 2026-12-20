@@ -39,7 +39,7 @@ These rules apply to this directory and all descendants, including `codex/_ignor
   Slurm array task handles one configuration. A custom configuration list
   may be passed after `production`.
 - The cC32 mass pair lives under
-  `/onyx/qdata/cy22yl1/run/10_RCs/cC32/musea_050/muval_050/`. Each
+  `/onyx/qdata/cy22yl1/project/10_RCs/cC32/musea_050/muval_050/`. Each
   `run/<configuration>/` contains the logs, `raw/`, and `flagFinish` after
   a successful run. Run `Zfac.py` once per configuration and write its
   `vertices.h5` beside the raw files and logs. Use the configuration list
@@ -47,17 +47,17 @@ These rules apply to this directory and all descendants, including `codex/_ignor
   files to `Zfac_RIMOM.py` together. Move a failed configuration's directory
   aside before a GPU retry.
 - Small cC32 and jPP tests use dated attempts under
-  `/onyx/qdata/cy22yl1/run/10_RCs/_tests/`, with each attempt's logs, raw
+  `/onyx/qdata/cy22yl1/project/10_RCs/_tests/`, with each attempt's logs, raw
   files and checks together. The notebook's archived reference uses the
   original job-numbered test paths.
 
 After the cC32 production jobs finish:
 
 ```bash
-case_dir=/onyx/qdata/cy22yl1/run/10_RCs/cC32/musea_050/muval_050
-py="$HOME/code/.venv/bin/python"
-zfac="$HOME/code/PLEGMA/plegma/plegma/codes_by_Yan"
-cfgs="$HOME/code/glwc3/project2/10_RCs/codex/data_aux/cC32_configurations.txt"
+case_dir=/onyx/qdata/cy22yl1/project/10_RCs/cC32/musea_050/muval_050
+py="$HOME/workspace/.venv/bin/python"
+zfac="$HOME/workspace/PLEGMA/plegma/plegma/codes_by_Yan"
+cfgs="$HOME/workspace/glwc3/project2/10_RCs/codex/data_aux/cC32_configurations.txt"
 
 xargs -a "$cfgs" -r -I @ -P 4 "$py" "$zfac/Zfac.py" \
   --input "$case_dir/run/@" --output "$case_dir/run/@/vertices.h5" --L 32 --T 64 \
@@ -69,5 +69,5 @@ To see one `flag_cfg_done: <configuration>` line per successful conversion,
 run this in another terminal.
 
 ```bash
-tail -F /onyx/qdata/cy22yl1/run/10_RCs/cC32/musea_050/muval_050/zfac_pack.log
+tail -F /onyx/qdata/cy22yl1/project/10_RCs/cC32/musea_050/muval_050/zfac_pack.log
 ```
